@@ -73,7 +73,13 @@ class TreeBranch(object):
         return tree_group
     
     def _applyTaper(self, branch, taper_amount, segments):
-        """Apply tapering effect to branch"""
+        """
+        Args:
+        branch: object to taper
+        taper_amount: amount to taper (0.0-1.0)
+        segments: number of segments in the branch
+        Apply tapering effect to branch
+        """
         for i in range(segments + 1):
             # taper factor (1.0 at base, taper_amount at tip)
             factor = 1.0 - (1.0 - taper_amount) * (i / float(segments))
@@ -87,7 +93,13 @@ class TreeBranch(object):
         cmds.select(clear=True)
     
     def _addRandomness(self, branch, randomness, segments):
-        """Add random variation to branch shape"""
+        """
+        Add random variation to branch shape
+        Args:
+        branch: object to modify
+        randomness: amount of randomness to apply (0.0-1.0)  
+        segments: number of segments in the branch
+        """
         for i in range(1, segments):  # skiping first and last
             # Random offset
             offset_x = (random.random() - 0.5) * randomness
@@ -103,7 +115,19 @@ class TreeBranch(object):
     
     def _createSubBranches(self, parent_branch, parent_length, parent_thickness, 
                           taper, branch_count, branch_angle, randomness, segments):
-        """Create sub-branches along the main branch"""
+        """
+        Create sub-branches along the main branch
+        Args:
+        parent_branch: main branch object
+        parent_length: length of the main branch
+        parent_thickness: thickness of the main branch
+        taper: taper amount for subbranches
+        branch_count: number of subbranches to create
+        branch_angle: angle of subbranches in degrees
+        randomness: amount of randomness to apply to subbranches
+        segments: number of segments in subbranches
+
+        """
         
         for i in range(branch_count):
             # Calculate position along parent branch (avoid base and tip)
@@ -143,7 +167,17 @@ class TreeBranch(object):
    
     def modifyBranch(self, length=5.0, segments=8, thickness=0.5, taper=0.8,
                     branch_count=3, branch_angle=45, randomness=0.3):
-        """Modify existing branch by recreating it"""
+        """
+        Modifies existing branch by recreating it
+        Args:
+            length: Total length of the main branch
+            segments: Number of segments in each branch
+            thickness: Starting thickness of the branch
+            taper: How much the branch tapers (0.0-1.0)
+            branch_count: Number of subbranches
+            branch_angle: Angle of subbranches in degrees
+            randomness: Amount of random variation (0.0-1.0)
+        """
         if self.transform and cmds.objExists(self.transform):
             cmds.delete(self.transform)
         
@@ -153,7 +187,9 @@ class TreeBranch(object):
 
 
 class TreeBranchGeneratorUI(QtWidgets.QWidget):
-    """PyQt UI for the tree branch generator"""
+    """
+    PyQt UI for the tree branch generator
+    """
     
     def __init__(self):
         super(TreeBranchGeneratorUI, self).__init__()
@@ -290,9 +326,6 @@ class TreeBranchGeneratorUI(QtWidgets.QWidget):
         self.update_button.clicked.connect(self.updateBranch)
         self.random_button.clicked.connect(self.randomizeSettings)
         
-        # Connect checkbox
-        
-        
         # Enable real-time updates
         for slider in [self.length_slider, self.segments_slider, self.thickness_slider,
                       self.taper_slider, self.branch_count_slider, self.branch_angle_slider,
@@ -352,7 +385,7 @@ class TreeBranchGeneratorUI(QtWidgets.QWidget):
     
 
 
-# Function to show the UI (similar to your gear example)
+# Show UI function
 def showTreeBranchGenerator():
     """Show the Tree Branch Generator UI"""
     global tree_branch_ui
@@ -366,6 +399,5 @@ def showTreeBranchGenerator():
     tree_branch_ui.show()
     return tree_branch_ui
 
-# Usage example:
 if __name__ == "__main__":
     showTreeBranchGenerator()
